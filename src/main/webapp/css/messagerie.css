@@ -1,0 +1,554 @@
+/* ============================================================
+   Messagerie - feuille de style
+   ============================================================ */
+
+:root {
+    --bleu: #1769aa;
+    --bleu-fonce: #10558d;
+    --bleu-clair: #e4f1fc;
+    --fond: #eef1f5;
+    --carte: #ffffff;
+    --bordure: #e3e6ea;
+    --texte: #1f2933;
+    --texte-doux: #6b7580;
+    --vert: #2eb85c;
+    --rouge: #d64545;
+    --rayon: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.application {
+    display: flex;
+    height: 100vh;
+    height: 100dvh;           /* hauteur réelle sur mobile (barre d'adresse) */
+    overflow: hidden;
+}
+
+/* ---------------- BARRE LATÉRALE ---------------- */
+
+.sidebar {
+    width: 340px;
+    min-width: 300px;
+    background: var(--carte);
+    border-right: 1px solid var(--bordure);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.sidebar-header {
+    background: var(--bleu);
+    color: white;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.me {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.me-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.me-info strong {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.etat {
+    font-size: 12px;
+    opacity: .9;
+}
+
+.etat::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: #f0b429;
+}
+
+.etat-en-ligne::before { background: #5df08a; }
+.etat-hors-ligne::before { background: #f0b429; }
+
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.header-actions a {
+    color: white;
+    font-size: 12px;
+    text-decoration: none;
+    opacity: .85;
+}
+
+.header-actions a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.search-container {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #f7f8fa;
+}
+
+.search-container input:focus {
+    border-color: var(--bleu);
+    background: white;
+}
+
+/* Un seul défilement pour toute la colonne :
+   avant, chaque liste était limitée à 35 % de la hauteur et se coupait. */
+.sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.section-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 9px 16px;
+    background: #f5f7fa;
+    border-bottom: 1px solid var(--bordure);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+}
+
+.loading,
+.vide {
+    padding: 16px;
+    color: var(--texte-doux);
+    font-size: 13px;
+}
+
+.vide.erreur {
+    color: var(--rouge);
+}
+
+.vide button {
+    margin-left: 6px;
+    border: none;
+    background: none;
+    color: var(--bleu);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+/* ---------------- ÉLÉMENT DE LISTE (conversation / personne) ---------------- */
+
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f2f4;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    font: inherit;
+    color: inherit;
+}
+
+.contact:hover,
+.contact:focus-visible {
+    background: #f0f6fc;
+    outline: none;
+}
+
+.contact.active {
+    background: var(--bleu-clair);
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-ligne {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.contact-nom {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact-heure {
+    font-size: 11px;
+    color: var(--texte-doux);
+    flex-shrink: 0;
+}
+
+.contact-apercu {
+    font-size: 13px;
+    color: var(--texte-doux);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.contact.non-lu .contact-nom,
+.contact.non-lu .contact-apercu {
+    color: var(--texte);
+    font-weight: 700;
+}
+
+.badge {
+    flex-shrink: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: var(--bleu);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------------- AVATAR ---------------- */
+
+.avatar {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bleu);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar .point {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: var(--vert);
+}
+
+.sidebar-header .avatar {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, .22);
+}
+
+/* ---------------- ZONE DE DISCUSSION ---------------- */
+
+.chat-area {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #f4f6f9;
+}
+
+.chat-header {
+    background: var(--carte);
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--bordure);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 66px;
+}
+
+.chat-titles {
+    min-width: 0;
+}
+
+.chat-header h2 {
+    font-size: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#statutConversation {
+    font-size: 12.5px;
+    color: var(--texte-doux);
+}
+
+#statutConversation.en-ligne {
+    color: #1e8e46;
+}
+
+.btn-retour {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 22px;
+    color: var(--bleu);
+    cursor: pointer;
+    padding: 4px 8px 4px 0;
+}
+
+.messages-container {
+    flex: 1;
+    min-height: 0;
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.welcome-message {
+    margin: auto;
+    text-align: center;
+    color: var(--texte-doux);
+    padding: 20px;
+}
+
+.welcome-message h2 {
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.separateur-jour {
+    align-self: center;
+    margin: 14px 0 8px;
+    padding: 3px 12px;
+    border-radius: 12px;
+    background: #dde3ea;
+    color: #55606b;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+/* ---------------- BULLES ---------------- */
+
+.message {
+    max-width: 68%;
+    padding: 8px 12px 6px;
+    border-radius: var(--rayon);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;        /* conserve les retours à la ligne */
+    line-height: 1.4;
+    font-size: 14.5px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .06);
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: var(--bleu);
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: white;
+    border-bottom-left-radius: 3px;
+}
+
+.message-time {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    opacity: .7;
+    text-align: right;
+}
+
+/* ---------------- FORMULAIRE ---------------- */
+
+.message-form {
+    display: flex;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--carte);
+    border-top: 1px solid var(--bordure);
+}
+
+.message-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--bordure);
+    border-radius: 22px;
+    outline: none;
+    font-size: 14.5px;
+    background: #f7f8fa;
+}
+
+.message-form input:focus {
+    border-color: var(--bleu);
+    background: white;
+}
+
+.message-form button {
+    padding: 0 22px;
+    border: none;
+    border-radius: 22px;
+    background: var(--bleu);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.message-form button:hover:not(:disabled) {
+    background: var(--bleu-fonce);
+}
+
+.message-form button:disabled,
+.message-form input:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ---------------- NOTIFICATION (erreurs, reconnexion) ---------------- */
+
+.toast {
+    position: absolute;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%);
+    max-width: 90%;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: #2b333b;
+    color: white;
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    z-index: 5;
+}
+
+/* ---------------- MOBILE ----------------
+   Avant : la barre latérale était réduite à des avatars sans noms.
+   Maintenant : la liste occupe tout l'écran, puis la discussion
+   prend la place quand on choisit quelqu'un (bouton retour). */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        border-right: 0;
+    }
+
+    .chat-area {
+        display: none;
+    }
+
+    .application.chat-open .sidebar {
+        display: none;
+    }
+
+    .application.chat-open .chat-area {
+        display: flex;
+    }
+
+    .btn-retour {
+        display: block;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .messages-container {
+        padding: 12px;
+    }
+
+    .message-form {
+        padding: 10px;
+    }
+}
+
+/* complément : lignes d'aperçu des listes */
+.contact-nom,
+.contact-ligne .contact-apercu {
+    min-width: 0;
+}
+
+.contact-ligne .contact-apercu {
+    flex: 1;
+}
+
+.contact-statut {
+    font-size: 12.5px;
+    color: var(--texte-doux);
+    margin-top: 2px;
+}
+
+.contact-statut.en-ligne {
+    color: #1e8e46;
+}
