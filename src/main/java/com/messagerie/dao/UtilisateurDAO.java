@@ -14,7 +14,10 @@ public class UtilisateurDAO {
 
     public boolean emailExiste(String email) throws SQLException {
 
-        String sql = "SELECT id FROM utilisateurs WHERE email = ?";
+        String sql = """
+            SELECT id FROM utilisateurs
+            WHERE LOWER(TRIM(email)) = LOWER(TRIM(?))
+            """;
 
         try (Connection con = Connexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -27,8 +30,7 @@ public class UtilisateurDAO {
         }
     }
 
-    public boolean ajouterUtilisateur(Utilisateur user) 
-    {
+    public boolean ajouterUtilisateur(Utilisateur user) throws SQLException {
 
         String sql = """
             INSERT INTO utilisateurs(nom, email, mot_de_passe)
@@ -45,14 +47,21 @@ public class UtilisateurDAO {
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            if (e.getErrorCode() == 1062) {
+                return false;
+            }
+            throw e;
         }
     }
 
     public Utilisateur rechercherParEmail(String email) {
 
-        String sql = "SELECT * FROM utilisateurs WHERE email = ?";
+        String sql = """
+            SELECT id, nom, email, mot_de_passe, photo,
+                   date_inscription, derniere_activite
+            FROM utilisateurs
+            WHERE email = ?
+            """;
 
         try (Connection con = Connexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -75,7 +84,12 @@ public class UtilisateurDAO {
 
     public Utilisateur rechercherParId(int id) {
 
-        String sql = "SELECT * FROM utilisateurs WHERE id = ?";
+        String sql = """
+            SELECT id, nom, email, photo,
+                   date_inscription, derniere_activite
+            FROM utilisateurs
+            WHERE id = ?
+            """;
 
         try (Connection con = Connexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {

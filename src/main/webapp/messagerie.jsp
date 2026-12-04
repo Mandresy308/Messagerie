@@ -17,7 +17,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ma Messagerie</title>
+    <title>Com - Chat</title>
     <link rel="stylesheet" href="<%= Html.echapper(request.getContextPath()) %>/css/messagerie.css">
 </head>
 
@@ -41,6 +41,9 @@
                 </div>
             </div>
             <div class="header-actions">
+                <a href="<%= Html.echapper(request.getContextPath()) %>/mail.jsp" title="Mail">Mail</a>
+                <a href="<%= Html.echapper(request.getContextPath()) %>/messagerie.jsp" title="Chat">Chat</a>
+                <a href="<%= Html.echapper(request.getContextPath()) %>/video.jsp" title="Appels vidéo">Vidéo</a>
                 <a href="<%= Html.echapper(request.getContextPath()) %>/profil.jsp" title="Mon profil">Profil</a>
                 <a href="<%= Html.echapper(request.getContextPath()) %>/logout" title="Se déconnecter">Quitter</a>
             </div>

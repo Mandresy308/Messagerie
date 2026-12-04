@@ -16,7 +16,8 @@ import jakarta.servlet.http.HttpSession;
     "/utilisateurs",
     "/profil",
     "/conversations/*",
-    "/messages/*"
+    "/messages/*",
+    "/mail/*"
 })
 public class AuthenticationFilter implements Filter {
 

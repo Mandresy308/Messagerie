@@ -13,14 +13,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion - Messagerie</title>
+    <title>Connexion - Com</title>
     <link rel="stylesheet" href="<%= ctx %>/css/auth.css">
 </head>
 <body>
 
 <div class="carte">
-    <h1>Messagerie</h1>
-    <p class="sous-titre">Connectez-vous pour discuter.</p>
+    <h1>Com</h1>
+    <p class="sous-titre">Mail, chat et appels vidéo dans un même espace.</p>
 
     <% if (request.getParameter("success") != null) { %>
         <p class="message-ok">Inscription réussie ! Vous pouvez maintenant vous connecter.</p>

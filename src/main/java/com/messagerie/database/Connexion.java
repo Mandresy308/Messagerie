@@ -19,11 +19,11 @@ public class Connexion {
 
     private static final String USER = lire(
             "MESSAGERIE_DB_USER",
-            "java_user");
+            "johary");
 
     private static final String PASSWORD = lire(
             "MESSAGERIE_DB_PASSWORD",
-            "JavaPass2026!");
+            "123456");
 
     private static String lire(String nom, String defaut) {
         String valeur = System.getenv(nom);

@@ -4,13 +4,13 @@
 
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    background: linear-gradient(135deg, #1769aa, #4aa3df);
+    background: linear-gradient(135deg, #6b7280, #f97316);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    color: #1f2933;
+    color: #374151;
 }
 
 .carte {
@@ -25,11 +25,11 @@ body {
 .carte h1 {
     font-size: 22px;
     margin-bottom: 4px;
-    color: #1769aa;
+    color: #ea580c;
 }
 
 .carte .sous-titre {
-    color: #6b7580;
+    color: #6b7280;
     font-size: 14px;
     margin-bottom: 22px;
 }
@@ -44,14 +44,14 @@ label {
 input {
     width: 100%;
     padding: 11px 12px;
-    border: 1px solid #d5dae0;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     font-size: 15px;
     outline: none;
 }
 
-input:focus { border-color: #1769aa; box-shadow: 0 0 0 3px rgba(23, 105, 170, .15); }
-input[readonly] { background: #f3f5f7; color: #6b7580; }
+input:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, .15); }
+input[readonly] { background: #f3f4f6; color: #6b7280; }
 
 button.principal {
     width: 100%;
@@ -59,14 +59,14 @@ button.principal {
     padding: 12px;
     border: none;
     border-radius: 8px;
-    background: #1769aa;
+    background: #f97316;
     color: white;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
 }
 
-button.principal:hover { background: #10558d; }
+button.principal:hover { background: #ea580c; }
 button.principal:disabled { opacity: .6; cursor: wait; }
 
 .message-ok, .message-erreur {
@@ -76,17 +76,17 @@ button.principal:disabled { opacity: .6; cursor: wait; }
     margin-bottom: 8px;
 }
 
-.message-ok { background: #e6f6ec; color: #1e7a3f; }
-.message-erreur { background: #fdeaea; color: #b03030; }
+.message-ok { background: #fff7ed; color: #c2410c; }
+.message-erreur { background: #f3f4f6; color: #374151; }
 
 .lien {
     margin-top: 18px;
     text-align: center;
     font-size: 14px;
-    color: #6b7580;
+    color: #6b7280;
 }
 
-.lien a { color: #1769aa; text-decoration: none; font-weight: 600; }
+.lien a { color: #ea580c; text-decoration: none; font-weight: 600; }
 .lien a:hover { text-decoration: underline; }
 
 .apercu-photo {
@@ -100,7 +100,7 @@ button.principal:disabled { opacity: .6; cursor: wait; }
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: #1769aa;
+    background: #f97316;
     color: white;
     font-size: 26px;
     font-weight: 700;

@@ -2,11 +2,14 @@ package com.messagerie.controleurs;
 import java.sql.SQLException;
 
 import java.io.IOException;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
 import org.mindrot.jbcrypt.BCrypt;
 
 import com.messagerie.dao.UtilisateurDAO;
 import com.messagerie.models.Utilisateur;
+import com.messagerie.services.Com;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -35,6 +38,7 @@ public class EnregistrerServlet extends HttpServlet {
 
         request.setCharacterEncoding("UTF-8");
 
+        String domaineMail = Com.getDomaineMail().toLowerCase(Locale.ROOT);
         String nom = request.getParameter("nom");
         String email = request.getParameter("email");
 
@@ -43,7 +47,7 @@ public class EnregistrerServlet extends HttpServlet {
         }
 
         if (email != null) {
-            email = email.trim().toLowerCase();
+            email = email.trim().toLowerCase(Locale.ROOT);
         }
 
         // Pour réafficher ce qui a déjà été saisi en cas d'erreur
@@ -69,6 +73,13 @@ public class EnregistrerServlet extends HttpServlet {
             return;
         }
 
+        if (!email.matches("^[^\\s@]+@" + Pattern.quote(domaineMail) + "$")) {
+
+            request.setAttribute("erreur", "Utilisez une adresse @" + domaineMail + ".");
+            request.getRequestDispatcher("/Inscription.jsp").forward(request, response);
+            return;
+        }
+
         if (motDePasse.length() < 6) {
 
             request.setAttribute("erreur", "Le mot de passe doit contenir au moins 6 caractères.");
@@ -85,7 +96,7 @@ public class EnregistrerServlet extends HttpServlet {
             return;
         }
 
-        // Vérification de l'email
+        // Création seulement si l'adresse n'est pas déjà enregistrée.
         try {
             if (utilisateurDAO.emailExiste(email)) {
 
@@ -105,34 +116,25 @@ public class EnregistrerServlet extends HttpServlet {
             return;
         }
 
-        // Hachage du mot de passe
-        String motDePasseHache = BCrypt.hashpw(
-            motDePasse,
-            BCrypt.gensalt(12)
-        );
+        // Hachage du mot de passe puis insertion; l'index UNIQUE en base
+        // protège aussi contre deux inscriptions simultanées avec le même email.
+        String motDePasseHache = BCrypt.hashpw(motDePasse, BCrypt.gensalt(12));
+        Utilisateur user = new Utilisateur(nom, email, motDePasseHache);
 
-        // Création de l'utilisateur
-        Utilisateur user = new Utilisateur(
-            nom,
-            email,
-            motDePasseHache
-        );
+        try {
+            if (utilisateurDAO.ajouterUtilisateur(user)) {
+                response.sendRedirect(
+                    request.getContextPath() + "/login.jsp?success=1"
+                );
+                return;
+            }
 
-        // Enregistrement
-        boolean resultat = utilisateurDAO.ajouterUtilisateur(user);
-
-        if (resultat) {
-
-            response.sendRedirect(
-                request.getContextPath() + "/login.jsp?success=1"
-            );
-
-        } else 
-        {
-
-            request.setAttribute("erreur", "Erreur lors de l'inscription.");
-            request.getRequestDispatcher("/Inscription.jsp")
-                   .forward(request, response);
+            request.setAttribute("erreur", "Cette adresse email existe déjà.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+            request.setAttribute("erreur", "Erreur lors de l'enregistrement du compte.");
         }
+
+        request.getRequestDispatcher("/Inscription.jsp").forward(request, response);
     }
 }

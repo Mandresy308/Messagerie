@@ -173,8 +173,15 @@ public class MessageDAO {
         List<Message> liste = new ArrayList<>();
 
         String sql = """
-            SELECT m.*, u.nom AS expediteur_nom,
-                   u.photo AS expediteur_photo
+            SELECT m.id, m.conversation_id, m.expediteur_id,
+                   m.contenu, m.date_envoi,
+                   u.nom AS expediteur_nom,
+                   u.photo AS expediteur_photo,
+                   EXISTS (
+                       SELECT 1 FROM lectures_messages lm
+                        WHERE lm.message_id = m.id
+                          AND lm.utilisateur_id = ?
+                   ) AS lu
             FROM messages m
             INNER JOIN utilisateurs u
             ON m.expediteur_id = u.id
@@ -188,8 +195,9 @@ public class MessageDAO {
         try (Connection con = Connexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setInt(1, conversationId);
-            ps.setInt(2, utilisateurId);
+            ps.setInt(1, utilisateurId);
+            ps.setInt(2, conversationId);
+            ps.setInt(3, utilisateurId);
 
             try (ResultSet rs = ps.executeQuery()) {
 

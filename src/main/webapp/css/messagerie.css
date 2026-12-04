@@ -3,16 +3,16 @@
    ============================================================ */
 
 :root {
-    --bleu: #1769aa;
-    --bleu-fonce: #10558d;
-    --bleu-clair: #e4f1fc;
-    --fond: #eef1f5;
+    --bleu: #f97316;
+    --bleu-fonce: #ea580c;
+    --bleu-clair: #fff7ed;
+    --fond: #f3f4f6;
     --carte: #ffffff;
-    --bordure: #e3e6ea;
-    --texte: #1f2933;
-    --texte-doux: #6b7580;
-    --vert: #2eb85c;
-    --rouge: #d64545;
+    --bordure: #d1d5db;
+    --texte: #374151;
+    --texte-doux: #6b7280;
+    --vert: #f97316;
+    --rouge: #9a3412;
     --rayon: 12px;
 }
 
@@ -97,11 +97,11 @@ body {
     height: 8px;
     border-radius: 50%;
     margin-right: 6px;
-    background: #f0b429;
+    background: #9ca3af;
 }
 
-.etat-en-ligne::before { background: #5df08a; }
-.etat-hors-ligne::before { background: #f0b429; }
+.etat-en-ligne::before { background: #f97316; }
+.etat-hors-ligne::before { background: #9ca3af; }
 
 .header-actions {
     display: flex;
@@ -206,7 +206,7 @@ body {
 
 .contact:hover,
 .contact:focus-visible {
-    background: #f0f6fc;
+    background: #fff7ed;
     outline: none;
 }
 
@@ -349,7 +349,7 @@ body {
 }
 
 #statutConversation.en-ligne {
-    color: #1e8e46;
+    color: #ea580c;
 }
 
 .btn-retour {
@@ -389,8 +389,8 @@ body {
     margin: 14px 0 8px;
     padding: 3px 12px;
     border-radius: 12px;
-    background: #dde3ea;
-    color: #55606b;
+    background: #e5e7eb;
+    color: #4b5563;
     font-size: 11.5px;
     font-weight: 600;
 }
@@ -484,7 +484,7 @@ body {
     max-width: 90%;
     padding: 9px 16px;
     border-radius: 8px;
-    background: #2b333b;
+    background: #374151;
     color: white;
     font-size: 13px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
@@ -550,5 +550,5 @@ body {
 }
 
 .contact-statut.en-ligne {
-    color: #1e8e46;
+    color: #ea580c;
 }
